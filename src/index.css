@@ -155,7 +155,26 @@ main > section { scroll-margin-top: 6rem; }
   color: var(--muted);
   margin-bottom: 1.75rem;
 }
+.hero-pill-lead {
+  color: var(--ink);
+}
+/* hairline divider: separates the "how" (AI workflows) from the domains */
+.hero-pill-lead::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin: 0 0.85em;
+  background: var(--rule);
+  vertical-align: -0.12em;
+}
 @media (max-width: 480px) {
+  .hero-pill-lead {
+    display: block;
+  }
+  .hero-pill-lead::after {
+    display: none;
+  }
   .hero-pill-single {
     display: block;
     width: fit-content;

@@ -8,7 +8,9 @@ const loopLines = [
   'Turning complex workflows into simple interfaces',
 ];
 
-const pillText = 'ENTERPRISE SAAS · B2C · COMPLIANCE · FINTECH';
+// Lead = how I work (emphasised); domains = where I've applied it.
+const pillLead = 'AI workflows';
+const pillDomains = ['Consumer', 'Enterprise SaaS'];
 
 export default function Hero() {
   const [lineIndex, setLineIndex] = useState(0);
@@ -26,7 +28,10 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="hero-inner">
 
-        <p className="hero-pill-single">{pillText}</p>
+        <p className="hero-pill-single">
+          <span className="hero-pill-lead">{pillLead}</span>
+          <span className="hero-pill-domains">{pillDomains.join(' · ')}</span>
+        </p>
 
         <h1>
           I design products that make<br />
