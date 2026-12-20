@@ -3,12 +3,12 @@ const roles = [
     date: 'Aug 2024 — Present',
     role: 'Product Designer',
     company: 'Perforce Software (Delphix Portfolio)',
-    context: 'Leading product design for Continuous Compliance, a data privacy SaaS portfolio used by enterprise teams. Partnering with PM and engineering across India, the US, and EMEA; strengthening the design system and building Figma plugins that reduce repetitive design work.',
+    context: 'Leading product design for Continuous Compliance, a data privacy SaaS portfolio used by enterprise teams. Partnering with PM and engineering across India, the US, and EMEA. Strengthening the design system and building Figma plugins that reduce repetitive design work.',
   },
   {
     date: 'Jun 2024 — Jul 2024',
     role: 'Product Designer',
-    company: 'Credflow',
+    company: 'CredFlow',
     context: 'Designed a B2B credit-line product for SMEs across underwriting, onboarding, and risk workflows. Shipped mobile-first journeys focused on activation, comprehension, and trust in high-stakes financial decisions.',
   },
   {
@@ -27,7 +27,7 @@ export default function Experience() {
         {roles.map((r) => (
           <div className="exp-row" key={r.date}>
             <div>
-              <div className="exp-role">{r.role}</div>
+              <h3 className="exp-role">{r.role}</h3>
               <div className="exp-company">{r.company}</div>
               <p className="exp-context">{r.context}</p>
             </div>

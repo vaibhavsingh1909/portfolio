@@ -1,74 +1,45 @@
-import { useEffect, useState } from 'react';
-
-const loopLines = [
-  'AI-assisted design exploration',
-  'Workflow research & rapid prototyping',
-  'Wireframing complex screens',
-  'Ideation and concept generation',
+const highlights = [
+  'Designing AI-assisted workflows and prototypes',
+  'Simplifying data-heavy enterprise products',
+  'Designing mobile banking and fintech experiences',
+  'Building scalable design systems and tools',
   'Turning complex workflows into simple interfaces',
 ];
 
-// Lead = how I work (emphasised); domains = where I've applied it.
-const pillLead = 'AI workflows';
-const pillDomains = ['Consumer', 'Enterprise SaaS'];
-
 export default function Hero() {
-  const [lineIndex, setLineIndex] = useState(0);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return undefined;
-    const id = window.setInterval(() => {
-      setLineIndex((c) => (c + 1) % loopLines.length);
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <section id="top" className="hero">
       <div className="hero-inner">
-
-        <p className="hero-pill-single">
-          <span className="hero-pill-lead">{pillLead}</span>
-          <span className="hero-pill-domains">{pillDomains.join(' · ')}</span>
-        </p>
-
-        <h1>
-          I design products that make<br />
-          complex workflows effortless.
-        </h1>
-
+        <div className="hero-copy">
+          <p className="hero-pill-single">
+            <span className="hero-pill-lead">AI Workflows</span>
+            <span className="hero-pill-domains">Consumer · Enterprise SaaS</span>
+          </p>
+          <h1>I make complex products feel simple.</h1>
+          <ul className="hero-highlights" aria-label="Design focus">
+            {highlights.map((line, index) => (
+              <li key={line} style={{ '--line': index }}>{line}</li>
+            ))}
+          </ul>
+        </div>
         <div className="hero-visual" aria-hidden="true">
-          {/* Decorative SVG props layered behind the main illustration. */}
-          <img
-            className="hero-prop hero-prop--research hero-prop--fade"
-            src="/hero/ux-research.svg"
-            alt=""
-          />
-          <img
-            className="hero-prop hero-prop--wireframe hero-prop--fade"
-            src="/hero/wireframing.svg"
-            alt=""
-          />
-          <img className="hero-prop hero-prop--note-figma" src="/hero/note-figma.png" alt="" />
+          <img className="hero-prop hero-prop--research hero-prop--fade" src="/optimized/research.webp" alt="" />
+          <img className="hero-prop hero-prop--wireframe hero-prop--fade" src="/optimized/wireframe.webp" alt="" />
+          <img className="hero-prop hero-prop--note-figma" src="/optimized/figma.webp" alt="" />
           <span className="hero-prop hero-prop--note-claude hero-prop--claude">
-            <img src="/hero/note-claude.png" alt="" />
+            <img src="/optimized/claude.webp" alt="" />
           </span>
-
           <figure className="hero-illustration">
-            <img src="/hero-designer.svg" alt="" />
+            <img src="/optimized/designer.webp" width="1808" height="1454" fetchPriority="high" alt="" />
           </figure>
         </div>
-
-        <p className="hero-loop" aria-live="polite">
-          <span className="hero-loop-line" key={lineIndex}>{loopLines[lineIndex]}</span>
-        </p>
-
-        <p className="hero-meta">
-          Currently designing Continuous Compliance at Perforce.{' '}
-          <a href="#work">View work</a>
-        </p>
-
+        <a className="hero-explore" href="#work">
+          Explore my work
+          <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="1" y="1" width="12" height="18" rx="6" strokeWidth="1.3" />
+            <path className="scroll-wheel" d="M7 5v3" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </a>
       </div>
     </section>
   );

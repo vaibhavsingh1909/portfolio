@@ -1,4 +1,4 @@
-export default function Footer() {
+export default function Footer({ home = false }) {
   const year = new Date().getFullYear();
 
   return (
@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-simple">
           <span>© {year} Vaibhav Singh · Pune, India</span>
-          <span className="footer-credit">Crafted in Claude Code</span>
+          {home ? <a href="#top">Back to top ↑</a> : <span className="footer-credit">Crafted in Claude Code</span>}
         </div>
       </div>
     </footer>

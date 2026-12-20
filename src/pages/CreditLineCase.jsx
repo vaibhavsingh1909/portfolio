@@ -10,69 +10,26 @@ const sections = [
   { id: 'csat-feedback', label: 'CSAT' },
 ];
 
-const tags = ['#Work', '#Mobile', '#Fintech', '#Credit', '#SMEs'];
-
-const heroBanner = '/Credit%20line%20for%20businesses/Credit%20line%20for%20businesses%20THUMBNAIL%202.png';
+const heroBanner = '/optimized/credit.webp';
 
 const mobileScreens = [
+  'approval loan status - mobile/If not calculated.svg',
   'approval loan status - mobile/Loan Dashboard.svg',
   'approval loan status - mobile/Loan Dashboard - Scroll Interaction.svg',
-  'Your Credit Activity.svg',
-  'approval loan status - mobile/If not calculated.svg',
-  'approval loan status - mobile/Loan dashboard- Overdue EMI.svg',
-  'Active loan -  Details page.svg',
 ];
 
 const supportingScreens = [
-  'Active loan -  Details page.svg',
-  'Upcoming Regulatory  Due Dates.svg',
-  'Upcoming Regulatory  Due Dates - scroll state.svg',
   'approval loan status - mobile/Loan dashboard- Overdue EMI.svg',
+  'Active loan -  Details page.svg',
+  'Your Credit Activity.svg',
 ];
 
 const csatFlows = [
-  {
-    title: '5-star flow',
-    screens: [
-      'Csat system /5 star rating flow/home-4.svg',
-      'Csat system /5 star rating flow/home.svg',
-      'Csat system /5 star rating flow/home-1.svg',
-      'Csat system /5 star rating flow/home-2.svg',
-      'Csat system /5 star rating flow/home-3.svg',
-    ],
-  },
-  {
-    title: '4-star flow',
-    screens: [
-      'Csat system /4 star rating flow/home-3.svg',
-      'Csat system /4 star rating flow/home.svg',
-      'Csat system /4 star rating flow/home-1.svg',
-      'Csat system /4 star rating flow/home-2.svg',
-    ],
-  },
-  {
-    title: '3-star flow',
-    screens: [
-      'Csat system /3 star rating flow/home-1.svg',
-      'Csat system /3 star rating flow/home.svg',
-    ],
-  },
-  {
-    title: '2-star flow',
-    screens: [
-      'Csat system /2 star rating flow/home-1.svg',
-      'Csat system /2 star rating flow/home.svg',
-    ],
-  },
-  {
-    title: '1-star flow',
-    screens: [
-      'Csat system /1 star rating flow/home-3.svg',
-      'Csat system /1 star rating flow/home.svg',
-      'Csat system /1 star rating flow/home-1.svg',
-      'Csat system /1 star rating flow/home-2.svg',
-    ],
-  },
+  { stars: 5, steps: [4, 0, 1, 2, 3] },
+  { stars: 4, steps: [3, 0, 1, 2] },
+  { stars: 3, steps: [1, 0] },
+  { stars: 2, steps: [1, 0] },
+  { stars: 1, steps: [3, 0, 1, 2] },
 ];
 
 function asset(path) {
@@ -123,7 +80,7 @@ export default function CreditLineCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -132,10 +89,16 @@ export default function CreditLineCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">CredFlow · Mobile · Shipped</p>
+          <h1>Credit Line for Businesses</h1>
+          <p className="lede">How much can I draw today? What do I owe next? I designed the mobile dashboard around those two questions for small business owners.</p>
         </div>
         <figure className="hero-banner credit-hero-banner">
           <img
@@ -165,60 +128,51 @@ export default function CreditLineCase() {
 
         <article>
           <section className="case-opening" id="overview">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Credit Line for Businesses</h1>
-            <p className="lede">
-              A mobile-first credit-line product for SMEs — check eligibility, activate the
-              sanctioned limit, and stay on top of repayment health, all on a small screen.
-            </p>
-
             <div className="note">
-              <div className="note-title">Role &amp; note</div>
+              <div className="note-title">My role</div>
               <div className="note-body">
-                I worked on top of an <strong>existing design system</strong>, extending it across
-                onboarding, underwriting, and risk workflows. A focused mobile walkthrough of the
-                core journeys — not a full case study.
+                I extended CredFlow’s existing design system across onboarding, underwriting
+                and repayment. I worked on these mobile journeys in 2024.
               </div>
             </div>
           </section>
 
           <section id="challenge">
-            <h2>The challenge</h2>
+            <h2>Approval and available credit mean different things</h2>
             <p>
-              A credit line is a high-trust decision — what am I eligible for, what happens next,
-              what needs my attention? The job was to make complex financial states feel direct on
-              mobile, across three things:
+              A business owner can see a proposed limit while documents are still under review.
+              Showing that figure like an available balance could suggest they can borrow immediately.
+              I used the same space to answer a different question at each stage.
             </p>
             <ul className="copy-list">
-              <li><strong>Activation</strong> — make the first usable credit moment clear and action-led.</li>
-              <li><strong>Comprehension</strong> — explain limits, dues, and overdue states without dense finance language.</li>
-              <li><strong>Trust</strong> — surface verification and risk signals exactly where confidence is needed.</li>
+              <li><strong>During verification</strong> — show where the application stands and what happens next.</li>
+              <li><strong>Once active</strong> — distinguish the amount available to draw from the total limit.</li>
+              <li><strong>When a payment is late</strong> — separate overdue instalments from upcoming ones.</li>
             </ul>
           </section>
 
           <section id="mobile-journey">
-            <h2>Mobile-first credit journey</h2>
+            <h2>From application to active credit</h2>
             <p>
-              The core path — dashboard, available limit, loan status, repayment, and credit
-              activity — tightened to cut doubt between opening the app and taking the next action.
+              The application tracker gives way to a balance and a repayment schedule.
+              Withdraw and Pay stay in reach at the bottom of the screen as the owner scrolls
+              through instalments.
             </p>
-            <h3>Dashboard &amp; loan status</h3>
             <ImageGrid items={mobileScreens} />
           </section>
 
           <section id="trust-risk">
-            <h2>Servicing &amp; risk states</h2>
+            <h2>When a payment is overdue</h2>
             <p>
-              Active-loan details, regulatory due dates, and overdue states move the product beyond
-              acquisition into servicing — keeping borrowers informed after approval.
+              An overdue count on the dashboard flags what needs attention. Loan details and
+              payment history sit one level deeper, so the owner can check the record without
+              scanning a full statement first.
             </p>
-            <h3>Active loans &amp; overdue states</h3>
             <ImageGrid items={supportingScreens} />
+            <details>
+              <summary>View regulatory due dates</summary>
+              <ImageGrid items={['Upcoming Regulatory  Due Dates.svg', 'Upcoming Regulatory  Due Dates - scroll state.svg']} />
+            </details>
           </section>
 
           <section id="csat-feedback">
@@ -227,22 +181,32 @@ export default function CreditLineCase() {
               A rating-driven feedback layer that branches by score — high scores move fast, low
               scores get a clear path to explain what went wrong.
             </p>
-            {csatFlows.map((flow) => (
-              <div className="credit-flow-group" key={flow.title}>
-                <h3>{flow.title}</h3>
-                <ImageGrid items={flow.screens} />
-              </div>
+            {csatFlows.map(({ stars, steps }) => (
+              <details key={stars}>
+                <summary>{stars}-star feedback · {steps.length} screens</summary>
+                <div className="image-grid image-grid--three credit-phone-grid">
+                  {steps.map((step, index) => (
+                    <figure className="raw-shot credit-phone-shot" key={step}>
+                      <img
+                        src={`/optimized/csat-${stars}-home${step ? '-' + step : ''}.webp`}
+                        alt={`${stars}-star feedback, step ${index + 1} of ${steps.length}`}
+                        loading="lazy"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              </details>
             ))}
           </section>
 
           <nav className="pager">
-            <a href="#/work/crypto-exchange">
+            <a href="#/work/payout-module">
               <div className="label">Previous case</div>
-              ← Crypto exchange
+              ← Wallets &amp; Bulk Payouts
             </a>
-            <a href="#/work/payout-module" className="next">
+            <a href="#/work/los" className="next">
               <div className="label">Next case</div>
-              Payout module →
+              Loan Origination System →
             </a>
           </nav>
         </article>

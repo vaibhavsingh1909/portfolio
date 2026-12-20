@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
@@ -12,7 +12,8 @@ import LosCase from './pages/LosCase';
 import CreditLineCase from './pages/CreditLineCase';
 import DownloadCase from './pages/DownloadCase';
 import MigrationCase from './pages/MigrationCase';
-import { CaseLockScreen, isCaseUnlocked } from './components/CaseLock';
+import { CaseLockScreen } from './components/CaseLock';
+import { isCaseUnlocked } from './caseAccess';
 
 function getRoute() {
   return window.location.hash || '#/';
@@ -30,7 +31,7 @@ function Home() {
         <About />
         <Contact />
       </main>
-      <Footer />
+      <Footer home />
     </>
   );
 }
@@ -45,27 +46,27 @@ function Gated({ children }) {
   return children;
 }
 
-// Page routes swap the rendered component; section anchors (#work, #about…)
-// scroll within the current page and must NOT trigger a re-render or
-// scroll-to-top, otherwise they fight the browser's native anchor scroll.
-function isPageRoute(hash) {
-  return hash === '' || hash === '#/' || hash.startsWith('#/');
-}
+const homeTitle = document.title;
 
 export default function App() {
   const [route, setRoute] = useState(getRoute);
 
   useEffect(() => {
-    const onHash = () => {
-      const next = getRoute();
-      // Ignore in-page section anchors — let the browser scroll natively.
-      if (!isPageRoute(next)) return;
-      setRoute(next);
-      window.scrollTo(0, 0);
-    };
+    const onHash = () => setRoute(getRoute());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  // Section targets may not exist until React mounts Home after leaving a case.
+  useLayoutEffect(() => {
+    const heading = document.querySelector('.coinome-page h1, .case-lock-page h3');
+    document.title = heading ? `${heading.textContent} — Vaibhav Singh` : homeTitle;
+    if (route.startsWith('#/')) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      document.getElementById(route.slice(1))?.scrollIntoView();
+    }
+  }, [route]);
 
   if (route === '#/work/data-migration') {
     return <Gated><MigrationCase /></Gated>;

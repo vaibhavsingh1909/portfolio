@@ -3,10 +3,18 @@ export default function About() {
     <section id="about" className="about">
       <h2 className="section-label">About</h2>
       <p>
-        Product designer based in Pune working across SaaS, fintech, compliance, and Web3. I work at the intersection of <em>product strategy, agentic AI-assisted design, and interaction craft</em>: mapping messy systems, tightening flows, and making complex decisions feel lighter for the people using them.
+        I’m Vaibhav, a product designer in Pune. I started in mechanical engineering,
+        so before I open Figma I tend to draw a system diagram and ask <em>what could go wrong?</em>
       </p>
       <p>
-        I started as a mechanical engineer — that background means I reach for system diagrams and failure modes before I open Figma. Today I use AI throughout the design process: faster research synthesis, rapid concept generation, and prototype iteration that would take days in a week. It's changed how quickly I can go from ambiguous brief to something a team can react to.
+        A missing document can send a loan application back to Sales. A payout file can contain
+        hundreds of transfers. I like figuring out what someone needs to see before they act,
+        and how they can recover when something goes wrong.
+      </p>
+      <p>
+        At Perforce I work with product managers and engineers across India, the US and EMEA.
+        I use Claude to audit flows and build clickable prototypes, and I build Figma plugins
+        for the repetitive parts of design work.
       </p>
     </section>
   );

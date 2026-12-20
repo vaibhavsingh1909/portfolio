@@ -1,39 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-
-const STORAGE_KEY = 'case-unlocked';
-
-// SHA-256 of the case-study password — the password itself never ships in the
-// bundle. To change it: printf %s "new-password" | shasum -a 256
-const PASSWORD_HASH = 'a712d4865a6b485465463b5efd2ead01250837e2df2f5b94ab359a0b8dccf590';
-
-export function isCaseUnlocked() {
-  try {
-    return sessionStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-async function sha256Hex(text) {
-  const data = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-async function tryUnlock(password) {
-  if (!window.crypto?.subtle) return false;
-  const ok = (await sha256Hex(password.trim())) === PASSWORD_HASH;
-  if (ok) {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      /* still unlocked for this render */
-    }
-  }
-  return ok;
-}
+import { tryUnlock } from '../caseAccess';
 
 function LockForm({ onUnlock }) {
   const [password, setPassword] = useState('');
@@ -54,7 +20,7 @@ function LockForm({ onUnlock }) {
     if (ok) {
       onUnlock();
     } else {
-      setError('That password isn’t right — check the one shared in the resume.');
+      setError('That password didn’t match. Try again or email me for access.');
       inputRef.current?.select();
     }
   };
@@ -96,9 +62,8 @@ function LockIntro({ titleId }) {
       <div className="case-lock-glyph" aria-hidden="true">🔒</div>
       <h3 id={titleId}>This case study is locked</h3>
       <p>
-        It covers work at my current company and is under NDA. Please enter the password
-        shared in my <strong>resume</strong> to continue — the same password unlocks every
-        locked case study.
+        This project is under NDA. Enter the password from <strong>my résumé</strong> or{' '}
+        <a href="mailto:vaibhavsingh1909@gmail.com?subject=Portfolio%20walkthrough">email me for a walkthrough</a>.
       </p>
     </>
   );
@@ -106,33 +71,32 @@ function LockIntro({ titleId }) {
 
 // Modal shown when a locked work card's CTA is clicked on the home page.
 export function CaseLockDialog({ open, onClose, onUnlock }) {
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const dialog = useRef(null);
 
-  if (!open) return null;
+  useEffect(() => {
+    const element = dialog.current;
+    if (open) element.showModal();
+    return () => element.close();
+  }, [open]);
 
   return (
-    <div className="case-lock-overlay" onClick={onClose}>
-      <div
-        className="case-lock-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="case-lock-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <LockIntro titleId="case-lock-title" />
-        <LockForm onUnlock={onUnlock} />
-        <button type="button" className="case-lock-dismiss" onClick={onClose}>
-          Not now
-        </button>
-      </div>
-    </div>
+    <dialog
+      ref={dialog}
+      className="case-lock-overlay"
+      aria-labelledby="case-lock-title"
+      onCancel={onClose}
+      onClick={onClose}
+    >
+      {open && (
+        <div className="case-lock-card" onClick={(event) => event.stopPropagation()}>
+          <LockIntro titleId="case-lock-title" />
+          <LockForm onUnlock={onUnlock} />
+          <button type="button" className="case-lock-dismiss" onClick={onClose}>
+            Not now
+          </button>
+        </div>
+      )}
+    </dialog>
   );
 }
 
@@ -143,7 +107,7 @@ export function CaseLockScreen({ onUnlock }) {
       <div className="case-lock-card">
         <LockIntro />
         <LockForm onUnlock={onUnlock} />
-        <a className="case-lock-back" href="#/">← Back to all work</a>
+        <a className="case-lock-back" href="#work">← Back to work</a>
       </div>
     </div>
   );

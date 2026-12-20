@@ -10,15 +10,6 @@ const sections = [
   { id: 'outcome', label: 'Outcome' },
 ];
 
-const tags = [
-  '#Work',
-  '#Enterprise SaaS',
-  '#AI-native workflow',
-  '#Vibe-coded prototype',
-  '#Claude',
-  '#Data migration',
-];
-
 // No composed cover exists for this project, so the hero frames a real screen
 // from the prototype (see .migration-page .hero-banner).
 const heroScreen = 'image (33) 1.svg';
@@ -92,7 +83,7 @@ export default function MigrationCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -101,10 +92,16 @@ export default function MigrationCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">Perforce · Web · Prototype</p>
+          <h1>Data &amp; Asset Migration</h1>
+          <p className="lede">Some customers needed to keep years of compliance rules exactly as configured. Others wanted to adopt a new standard. I designed a migration flow that lets teams make that choice for each job.</p>
         </div>
         <figure className="hero-banner">
           <img
@@ -134,29 +131,12 @@ export default function MigrationCase() {
 
         <article>
           <section className="case-opening">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Data &amp; Asset Migration</h1>
-            <p className="lede">
-              Perforce is bringing its compliance products onto DCT, one new central platform.
-              Customers had years of masking jobs, rule sets, and algorithms on legacy Continuous
-              Compliance engines, and all of it had to come across. On a tight deadline, I designed
-              the migration experience with an <strong>AI-native workflow</strong>: Claude for the
-              flow audit and first-draft IA, then a <strong>vibe-coded, clickable prototype</strong>{' '}
-              that stakeholders, customers, and testers could use from a single link.
-            </p>
-
             <div className="note">
               <div className="note-title">Role &amp; AI in the workflow</div>
               <div className="note-body">
-                I led the research, IA, user flow, and interaction design. Claude accelerated each
-                stage — auditing both products, drafting the IA, and building the coded prototype —
-                while every design decision stayed with me. The screens below come from that
-                prototype.
+                I led research, information architecture and interaction design. I used Claude
+                for a first pass at the flow audit and to build a working prototype. The key
+                design call was where to offer a safe default and where teams needed control.
               </div>
             </div>
           </section>
@@ -300,30 +280,19 @@ export default function MigrationCase() {
           </section>
 
           <section id="outcome">
-            <h2>Outcome</h2>
-            <ul className="copy-list">
-              <li>
-                <strong>A working flow, not a deck</strong> — stakeholders and PMs reviewed the
-                real interaction in a browser, so feedback landed on behavior instead of on
-                interpretations of static frames.
-              </li>
-              <li>
-                <strong>Validation from one link</strong> — potential customers and testers can
-                try the migration themselves and show whether years of data really moves with
-                ease.
-              </li>
-              <li>
-                <strong>Speed with the thinking intact</strong> — audit, IA, stakeholder alignment,
-                and a testable prototype against a tight deadline, with AI taking the first pass at
-                each stage.
-              </li>
-            </ul>
+            <h2>What the prototype made testable</h2>
+            <p>
+              Product managers and stakeholders reviewed the working flow in a browser.
+              The same link gave us a way to test a specific question with customers. Before
+              committing a migration, could they tell which rules would be reused, which would
+              be copied and which other jobs might be affected?
+            </p>
           </section>
 
           <nav className="pager">
-            <a href="#/">
-              <div className="label">All work</div>
-              ← Home page
+            <a href="#work">
+              <div className="label">Portfolio</div>
+              ← Selected work
             </a>
             <a href="#/work/enterprise-downloads" className="next">
               <div className="label">Next case</div>

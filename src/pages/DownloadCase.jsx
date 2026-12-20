@@ -11,11 +11,9 @@ const sections = [
   { id: 'scale', label: 'Scalability' },
 ];
 
-const tags = ['#Work', '#Web', '#Enterprise SaaS', '#AI-assisted', '#2-day delivery'];
-
 // Composed cover thumbnail (2404×1072, rounded corners + gradient border
 // baked into the artwork) — rendered at its natural ratio, uncropped.
-const heroBanner = 'Thumbnail.svg';
+const heroBanner = '/optimized/downloads.webp';
 
 const currentFlow = 'current flow.svg';        // 4468×3285 — old flow map
 const legacyPage = 'legacy download page.png'; // 3456×7110 — old downloads hub, full scroll
@@ -112,7 +110,7 @@ export default function DownloadCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -121,14 +119,20 @@ export default function DownloadCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">Perforce · Web · Design handoff</p>
+          <h1>Enterprise Downloads</h1>
+          <p className="lede">I designed one template for 20+ product download pages in two days. The latest release takes a single click to download, while earlier versions stay within reach.</p>
         </div>
         <figure className="hero-banner">
           <img
-            src={asset(heroBanner)}
+            src={heroBanner}
             alt="Enterprise download experience case study cover"
           />
         </figure>
@@ -153,23 +157,6 @@ export default function DownloadCase() {
         </aside>
 
         <article>
-          <section className="case-opening">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Enterprise Download Experience</h1>
-            <p className="lede">
-              A hard-deadline redesign for Perforce, an enterprise SaaS company with 20+ products.
-              Every product carried its own legacy, engineer-built download page; I replaced them
-              all with one scalable template — the latest version downloadable in a single click —
-              and went from kickoff to delivered design in <strong>two days</strong>, using AI to
-              compress weeks of audit work into hours.
-            </p>
-          </section>
-
           <section id="context">
             <h2>Context</h2>
             <p>
@@ -312,10 +299,7 @@ export default function DownloadCase() {
               <div className="label">Previous case</div>
               ← Data &amp; Asset Migration
             </a>
-            <a href="#/work/los" className="next">
-              <div className="label">Next case</div>
-              Loan Origination System →
-            </a>
+            <a href="#work" className="next">Selected work →</a>
           </nav>
         </article>
       </div>

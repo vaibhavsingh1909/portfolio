@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { ArrowRight, Lock } from 'lucide-react';
-import { CaseLockDialog, isCaseUnlocked } from './CaseLock';
+import { ArrowRight, Folders, List, Lock } from 'lucide-react';
+import { CaseLockDialog } from './CaseLock';
+import { isCaseUnlocked } from '../caseAccess';
 
 const projects = [
   {
-    id: 7,
     title: 'Data & Asset Migration',
     company: 'Perforce Software',
     year: '2026',
-    desc: 'An AI-native workflow for moving years of compliance jobs off legacy engines onto DCT — Claude-assisted flow audit and IA, then a vibe-coded prototype customers could click through from a single link.',
-    eyebrow: 'DCT · Continuous Compliance · NDA',
-    category: 'SaaS / Enterprise Workflow',
+    platforms: ['Web'],
+    stage: 'Prototype · NDA',
+    domain: 'Enterprise SaaS',
+    desc: 'I led the design of a migration tool for teams moving years of compliance jobs to a new platform. I used Claude to audit the old flows and build a prototype people could try in a browser.',
     cardColor: '#ddd5e3',
     inkColor: '#251b35',
     media: '/Migration%20app/image%20(34)%201.svg',
@@ -19,84 +20,84 @@ const projects = [
     locked: true,
   },
   {
-    id: 1,
-    title: 'Continuous Compliance',
-    company: 'Perforce Software',
-    year: '2024 — Present',
-    desc: 'Designing enterprise privacy workflows for compliance teams, with a focus on reusable patterns, accessibility, and high-control review experiences.',
-    eyebrow: 'Enterprise Privacy Workflows',
-    category: 'SaaS / Compliance',
-    cardColor: '#e6c7c2',
-    inkColor: '#7a1620',
-    nda: true,
-    current: [
-      'Designing the user interface for an API-first product, making it more accessible and usable.',
-      'Bringing CRUD workflow capabilities to the DCT platform.',
-      'Creating an experience that helps users migrate years of usage data and assets onto the new platform.',
-    ],
-  },
-  {
-    id: 2,
-    title: 'Enterprise Download Experience',
-    company: 'Acme Software',
+    title: 'Enterprise Downloads',
+    company: 'Enterprise SaaS',
     year: '2026',
-    desc: 'An AI-accelerated redesign delivered in two days — 20+ legacy product download pages unified into one scalable template, the latest version downloadable in a single click.',
-    eyebrow: 'AI-Assisted Design',
-    category: 'Download Experience',
+    platforms: ['Web'],
+    stage: 'Design handoff · NDA',
+    domain: 'Developer tools',
+    desc: 'In two days I designed one template for 20+ product download pages. Developers can get the latest version in one click and still find older releases.',
     cardColor: '#cfe0d8',
     inkColor: '#14332c',
-    media: '/saas%20enterprise%20download%20page/Thumbnail.svg',
+    media: '/optimized/downloads.webp',
     caseStudy: '#/work/enterprise-downloads',
     locked: true,
   },
   {
-    id: 3,
-    title: 'Loan Origination System',
-    company: 'Credflow',
+    title: 'Continuous Compliance',
+    company: 'Perforce Software',
+    year: '2024–present',
+    platforms: ['Web'],
+    stage: 'Ongoing · NDA',
+    domain: 'Data privacy',
+    desc: 'I lead design for enterprise teams managing sensitive data.',
+    cardColor: '#e6c7c2',
+    inkColor: '#7a1620',
+    current: [
+      'Designing a visual interface for a product originally built around an API.',
+      'Helping teams create, review, edit and delete compliance jobs in one place.',
+      'Extending our design system with reusable, accessible patterns.',
+    ],
+    caseStudy: 'mailto:vaibhavsingh1909@gmail.com?subject=Continuous%20Compliance%20walkthrough',
+  },
+  {
+    title: 'Credit Line for Businesses',
+    company: 'CredFlow',
     year: '2024',
-    desc: 'Wireframes for an internal tool used by CredFlow’s Sales, Ops, and Underwriting teams — one shared pipeline across onboarding, document review, and application status.',
-    eyebrow: 'Internal Tool · Wireframes',
-    category: 'Fintech / Internal Tool',
+    platforms: ['Mobile'],
+    stage: 'Shipped',
+    domain: 'Lending',
+    desc: 'How much can I borrow, and what do I owe? I designed the mobile experience for small business owners, from activating a credit line to catching an overdue payment.',
+    cardColor: '#cddfe5',
+    inkColor: '#102b34',
+    screens: ['If not calculated', 'Loan Dashboard', 'Loan dashboard- Overdue EMI'],
+    caseStudy: '#/work/credit-line',
+  },
+  {
+    title: 'Loan Origination System',
+    company: 'CredFlow',
+    year: '2024',
+    platforms: ['Web'],
+    stage: 'Wireframes',
+    domain: 'Internal tools',
+    desc: 'Applications moved between chat, email and spreadsheets. I worked with Sales, Ops and Underwriting to design one shared view of who has the file and what’s holding it up.',
     cardColor: '#e8ddca',
     inkColor: '#11100e',
-    media: '/Credit%20line%20for%20businesses/Credit%20line%20for%20businesses%20THUMBNAIL%201.png',
+    media: '/optimized/loans.webp',
     tinted: true,
     caseStudy: '#/work/los',
   },
   {
-    id: 4,
-    title: 'Crypto Currency Exchange',
+    title: 'Coinome Crypto Exchange',
     company: 'Hatio Tech',
-    year: '2021 — 2023',
-    desc: 'Designed onboarding, bank-account verification, alerts, and coin-detail flows for Coinome — a regulated, India-first crypto exchange across web and mobile.',
-    eyebrow: 'Crypto Exchange · Web & Mobile',
-    category: 'Web3 / Crypto',
+    year: '2021–23',
+    platforms: ['Mobile', 'Web'],
+    stage: 'Design handoff',
+    domain: 'Consumer fintech',
+    desc: 'Social login still left users with two verification steps. I designed signup and bank verification across mobile and web, working alongside five other designers.',
     cardColor: '#d9dfcf',
     inkColor: '#14201a',
     media: '/Crypto%20exchange/hero-banner.png',
     caseStudy: '#/work/crypto-exchange',
   },
   {
-    id: 5,
-    title: 'Credit Line for Businesses',
-    company: 'Credflow',
-    year: '2024',
-    desc: 'Designed mobile-first credit-line journeys for SMEs across activation, repayment clarity, underwriting states, and risk communication.',
-    eyebrow: 'SME Credit Product',
-    category: 'Fintech / Mobile',
-    cardColor: '#cddfe5',
-    inkColor: '#102b34',
-    media: '/Credit%20line%20for%20businesses/Credit%20line%20for%20businesses%20THUMBNAIL%202.png',
-    caseStudy: '#/work/credit-line',
-  },
-  {
-    id: 6,
-    title: 'Fintech Wallet Payout Module',
+    title: 'Wallets & Bulk Payouts',
     company: 'Hatio Tech',
-    year: '2021 — 2023',
-    desc: 'Designed payout and bulk-transfer flows across web, iOS, and Android so finance operations felt fast, clear, and safe.',
-    eyebrow: 'Bulk Transfer Operations',
-    category: 'Payments / Cross-platform',
+    year: '2021–23',
+    platforms: ['Web'],
+    stage: 'Shipped',
+    domain: 'Payments',
+    desc: 'I redesigned the wallet dashboard and gave finance teams a way to preview a batch before sending money. Hatio onboarded three new clients in the two weeks after the redesign.',
     cardColor: '#d6bea4',
     inkColor: '#17120d',
     media: '/bulk%20payout/image%203.svg',
@@ -105,96 +106,143 @@ const projects = [
   },
 ];
 
-function ProjectAction({ project, onLockedClick }) {
-  if (project.nda) {
-    return <span className="work-cta-muted">NDA work · walkthrough available</span>;
-  }
+const filters = ['All', 'Mobile', 'Web'];
 
-  if (project.locked) {
+function initialFilter() {
+  const platform = new URLSearchParams(window.location.search).get('platform');
+  return filters.find((name) => name.toLowerCase() === platform) || 'All';
+}
+
+function ProjectAction({ project, onLockedClick, children }) {
+  const { locked, current, title, caseStudy } = project;
+  const needsPassword = locked && !isCaseUnlocked();
+  const label = current ? 'Request walkthrough' : needsPassword ? 'Unlock case' : 'Read case study';
+  return (
+    <a
+      href={caseStudy}
+      className={children ? 'work-thumbnail' : 'work-cta-link'}
+      aria-label={`${label} — ${title}`}
+      aria-haspopup={needsPassword ? 'dialog' : undefined}
+      tabIndex={children ? -1 : undefined}
+      onClick={(event) => {
+        if (needsPassword && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+          event.preventDefault();
+          onLockedClick(caseStudy);
+        }
+      }}
+    >
+      {children || (
+        <>
+          {needsPassword && <Lock size={14} aria-hidden="true" />}
+          <span>{label}</span>
+          <ArrowRight className="work-cta-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
+        </>
+      )}
+    </a>
+  );
+}
+
+function ProjectVisual({ project, onLockedClick }) {
+  const { current, desc, media, mediaFit, tinted, screens } = project;
+  if (current) {
     return (
-      <button
-        type="button"
-        className="work-cta-link"
-        aria-label="Read case study (password protected)"
-        onClick={() => {
-          if (isCaseUnlocked()) {
-            window.location.hash = project.caseStudy;
-          } else {
-            onLockedClick(project.caseStudy);
-          }
-        }}
-      >
-        <Lock className="work-cta-lock" size={14} strokeWidth={2} aria-hidden="true" />
-        <span className="work-cta-text">Read case study</span>
-        <ArrowRight className="work-cta-icon" size={18} strokeWidth={1.75} aria-hidden="true" />
-      </button>
+      <div className="work-visual work-visual-placeholder">
+        <div className="work-now">
+          <span className="work-now-dot" aria-hidden="true" />
+          <span className="work-now-label">Currently working here</span>
+        </div>
+        <p className="work-now-brief">{desc}</p>
+        <ul className="work-now-list">
+          {current.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
     );
   }
 
+  const classes = ['work-visual', mediaFit && `work-visual--${mediaFit}`, tinted && 'work-visual--tinted'];
   return (
-    <a href={project.caseStudy} className="work-cta-link" aria-label="Read case study">
-      <span className="work-cta-text">Read case study</span>
-      <ArrowRight className="work-cta-icon" size={18} strokeWidth={1.75} aria-hidden="true" />
-    </a>
+    <ProjectAction project={project} onLockedClick={onLockedClick}>
+      <div className={classes.filter(Boolean).join(' ')}>
+        {screens ? (
+          <div className="work-phones">
+            {screens.map((name) => (
+              <img
+                key={name}
+                src={`/Credit%20line%20for%20businesses/approval%20loan%20status%20-%20mobile/${encodeURIComponent(name)}.svg`}
+                alt=""
+                loading="lazy"
+              />
+            ))}
+          </div>
+        ) : <img src={media} alt="" loading="lazy" />}
+      </div>
+    </ProjectAction>
   );
 }
 
 export default function WorkSection() {
   const [lockTarget, setLockTarget] = useState(null);
+  const [filter, setFilter] = useState(initialFilter);
+  const [compact, setCompact] = useState(() => new URLSearchParams(window.location.search).get('view') === 'list');
+  const visible = projects.filter((p) => filter === 'All' || p.platforms.includes(filter));
+
+  function updateView(name, list) {
+    setFilter(name);
+    setCompact(list);
+    const url = new URL(window.location.href);
+    if (name === 'All') url.searchParams.delete('platform');
+    else url.searchParams.set('platform', name.toLowerCase());
+    if (list) url.searchParams.set('view', 'list');
+    else url.searchParams.delete('view');
+    url.hash = 'work';
+    window.history.replaceState(window.history.state, '', url);
+  }
 
   return (
-    <section id="work" className="work-section">
-      <h2 className="section-label">Selected Work</h2>
-      <p className="section-intro">
-        A few shipped stories across credit decisions, compliance workflows, crypto exchange, and
-        payment operations.
-      </p>
-
-      <div className="work-list" style={{ '--card-count': projects.length }}>
-        {projects.map((p, i) => (
+    <section id="work" className="work-section" aria-labelledby="work-title">
+      <div className="work-header">
+        <h2 className="section-label" id="work-title">Selected work</h2>
+        <div className="work-toolbar">
+          <div className="work-filters" role="group" aria-label="Filter work by platform">
+            {filters.map((name) => (
+              <button key={name} aria-pressed={filter === name} onClick={() => updateView(name, compact)}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <span className="work-count" role="status">{visible.length} projects</span>
+          <button className="work-view" onClick={() => updateView(filter, !compact)}>
+            {compact ? <Folders size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
+            {compact ? 'Folders' : 'List view'}
+          </button>
+        </div>
+      </div>
+      <div className={compact ? 'work-index' : 'work-list'} style={{ '--card-count': visible.length }}>
+        {visible.map((p, i) => (
           <article
-            className="work-item"
-            key={p.id}
+            className={compact ? 'work-row' : 'work-item'}
+            key={p.title}
             style={{ '--card-color': p.cardColor, '--card-ink': p.inkColor, '--card-index': i }}
           >
-            <div className="folder-tab" aria-hidden="true">{p.company}</div>
-
-            <div className="work-card-top">
-              <p className="work-meta">{p.eyebrow}</p>
-              <p className="work-category">{p.category}</p>
+            <div className="folder-tab">
+              {p.company === 'Perforce Software'
+                ? <>Perforce<span className="tab-suffix"> Software</span></>
+                : p.company}
             </div>
-
+            <div className="work-card-top">
+              <p className="work-meta">{p.platforms.join(' + ')} · {p.domain}</p>
+              <p className="work-category">{p.stage} · {p.year}</p>
+            </div>
             <div className="work-card-title-row">
-              <div>
-                <h3 className="work-title">{p.title}</h3>
-              </div>
+              <h3 className="work-title">{p.title}</h3>
               <ProjectAction project={p} onLockedClick={setLockTarget} />
             </div>
-
-            {!p.nda && (
-              <div className="work-card-bottom">
-                <p className="work-desc">{p.desc}</p>
-              </div>
+            {!compact && (
+              <>
+                {!p.current && <p className="work-desc">{p.desc}</p>}
+                <ProjectVisual project={p} onLockedClick={setLockTarget} />
+              </>
             )}
-
-            <div className={`work-visual${p.mediaFit ? ` work-visual--${p.mediaFit}` : ''}${p.tinted ? ' work-visual--tinted' : ''}`}>
-              {p.media ? (
-                <img src={p.media} alt="" loading="lazy" />
-              ) : (
-                <div className="work-visual-placeholder">
-                  <div className="work-now">
-                    <span className="work-now-dot" aria-hidden="true" />
-                    <span className="work-now-label">Currently working here</span>
-                  </div>
-                  <p className="work-now-brief">{p.desc}</p>
-                  <ul className="work-now-list">
-                    {p.current.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
           </article>
         ))}
       </div>
@@ -203,9 +251,8 @@ export default function WorkSection() {
         open={lockTarget !== null}
         onClose={() => setLockTarget(null)}
         onUnlock={() => {
-          const target = lockTarget;
+          window.location.hash = lockTarget;
           setLockTarget(null);
-          window.location.hash = target;
         }}
       />
     </section>

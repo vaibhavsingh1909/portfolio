@@ -1,3 +1,4 @@
+import ScreenPreview from '../components/ScreenPreview';
 import { useEffect, useState } from 'react';
 import './CryptoExchangeCase.css';
 import Footer from '../components/Footer';
@@ -13,9 +14,7 @@ const sections = [
   { id: 'status-system', label: 'Status system' },
 ];
 
-const tags = ['#Work', '#Web', '#Fintech', '#Internal tool', '#Concept Wireframes'];
-
-const heroBanner = '/Credit%20line%20for%20businesses/Credit%20line%20for%20businesses%20THUMBNAIL%201.png';
+const heroBanner = '/optimized/loans.webp';
 
 // Sales — both ~980 tall and frame-fit (no overflow), so they pair cleanly
 // in a 2-col grid at equal height with no cropping.
@@ -102,10 +101,9 @@ function label(path) {
 }
 
 function Shot({ src, alt, className = '' }) {
+  const description = label(src);
   return (
-    <figure className={`raw-shot ${className}`}>
-      <img src={asset(src)} alt={alt || label(src)} loading="lazy" />
-    </figure>
+    <ScreenPreview src={asset(src)} alt={alt || description} {...screenSizes[src]} className={className} />
   );
 }
 
@@ -164,7 +162,7 @@ export default function LosCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -173,10 +171,16 @@ export default function LosCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">CredFlow · Web · Wireframes</p>
+          <h1>Loan Origination System</h1>
+          <p className="lede">I worked with Sales, Ops and Underwriting to replace a trail of chats, emails and spreadsheets with a shared answer to one question. <em>Who needs to act on this loan next?</em></p>
         </div>
         <figure className="hero-banner">
           <img
@@ -206,21 +210,8 @@ export default function LosCase() {
 
         <article>
           <section className="case-opening">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Loan Origination System</h1>
-            <p className="lede">
-              An internal tool for CredFlow&apos;s Sales, Ops, and Underwriting teams — one shared
-              pipeline that moves a business-loan application from a sales agent&apos;s first entry
-              all the way to disbursal.
-            </p>
-
             <div className="note">
-              <div className="note-title">Role &amp; note</div>
+              <div className="note-title">My role</div>
               <div className="note-body">
                 I owned the end-to-end UX — research with the three teams, workflow mapping, and the
                 screens below. These are <strong>wireframes</strong> used to align the teams and
@@ -230,12 +221,12 @@ export default function LosCase() {
           </section>
 
           <section id="context">
-            <h2>Context</h2>
+            <h2>The handoff that runs backwards</h2>
             <p>
-              Loan applications used to move across chat, email, and spreadsheets, with no single
-              place that showed where a file stood or who was holding it. The LOS brings the whole
-              journey into one internal workspace, so any team can answer the obvious question —
-              where is this application right now?
+              A straight pipeline works until Ops finds a document it can’t verify. I made the
+              return path part of the application itself. Ops can flag the specific document
+              and leave a comment. Sales sees the file again with the reason attached, and the
+              activity log keeps the history for the next reviewer.
             </p>
           </section>
 
@@ -321,9 +312,9 @@ export default function LosCase() {
           </section>
 
           <nav className="pager">
-            <a href="#/work/enterprise-downloads">
+            <a href="#/work/credit-line">
               <div className="label">Previous case</div>
-              ← Enterprise Downloads
+              ← Credit Line
             </a>
             <a href="#/work/crypto-exchange" className="next">
               <div className="label">Next case</div>

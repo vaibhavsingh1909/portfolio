@@ -1,17 +1,16 @@
+import ScreenPreview from '../components/ScreenPreview';
 import { useEffect, useState } from 'react';
 import './CryptoExchangeCase.css';
 import Footer from '../components/Footer';
 
 const sections = [
-  { id: 'background', label: 'Background' },
+  { id: 'background', label: 'The decision' },
   { id: 'initial-screens', label: 'Initial screens' },
   { id: 'customers', label: 'Customers' },
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'bulk-payouts', label: 'Bulk payouts' },
-  { id: 'conclusion', label: 'Conclusion' },
+  { id: 'conclusion', label: 'Outcome' },
 ];
-
-const tags = ['#Work', '#Web', '#Fintech', '#Bulk payouts', '#Dashboard', '#Payments'];
 
 const initialScreens = [
   'screencapture-payouts-hatio-tech-dashboard-2021-09-16-14_10_04 2.svg',
@@ -88,10 +87,9 @@ function asset(name) {
 }
 
 function Shot({ src, alt, className = '' }) {
+  const description = src.startsWith('screencapture') ? 'Original payout screen' : src.replace(/\.svg$/, '').replaceAll('-', ' ');
   return (
-    <figure className={`raw-shot ${className}`}>
-      <img src={asset(src)} alt={alt || src.replace(/\.[^.]+$/, '')} loading="lazy" />
-    </figure>
+    <ScreenPreview src={asset(src)} alt={alt || description} {...screenSizes[src]} className={className} />
   );
 }
 
@@ -158,7 +156,7 @@ export default function PayoutModuleCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -167,10 +165,16 @@ export default function PayoutModuleCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">Hatio Tech · Web · Shipped</p>
+          <h1>Wallets &amp; Bulk Payouts</h1>
+          <p className="lede">I redesigned how finance teams review a batch of payments before sending money. Hatio onboarded <strong>three new clients in the two weeks after the redesign</strong>.</p>
         </div>
         <img className="hero-banner" src={asset('image 3.svg')} alt="Hatio payout case study cover" />
       </header>
@@ -195,51 +199,29 @@ export default function PayoutModuleCase() {
 
         <article>
           <section className="case-opening">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Hatio payout and Bulk payouts</h1>
-            <p className="lede">
-              Make instant payouts in just a few clicks. Hatio lets users set daily and monthly
-              transaction limits for a payout account, manage automated payouts to employees, and
-              choose between IMPS, RTGS, NEFT, or UPI payout modes according to business needs.
-            </p>
-
             <div className="note">
-              <div className="note-title">Team / My Role</div>
+              <div className="note-title">My role</div>
               <div className="note-body">
-                I was responsible for initial research, wireframes, prototypes, design iterations,
-                and final visual screens. I worked with stakeholders and engineers to move the
-                platform from a rough dashboard template into a clearer payout experience.
+                I took the wallet and payout flows from research through wireframes, prototypes
+                and final UI. I worked with engineers and stakeholders on what finance teams
+                needed to see beyond the existing API and dashboard template.
               </div>
             </div>
           </section>
 
           <section id="background">
-            <h2>Background</h2>
+            <h2>Where should the flow slow down?</h2>
             <p>
-              Hatio is a company that prioritizes engineering excellence. They specialize in
-              creating highly scalable, real-time software solutions for merchant solutions,
-              digital wallets, neobanking, and accounting. These solutions are designed to handle
-              large volumes of financial transactions and sensitive information, ensuring smooth
-              operation and growth for their partners.
-            </p>
-
-            <h3>Why This Project?</h3>
-            <p>
-              In its initial iteration, Hatio provided a basic set of payout functionalities
-              through APIs to a select group of customers. However, the platform itself was
-              rudimentary. Developers were using a default template for the dashboard and other UI
-              elements, which resulted in a clunky and limited user experience.
+              The original stepper interrupted routine work. But uploading a file and authorising
+              its payments are different decisions. A faster upload alone wouldn’t help someone
+              spot a mistake before money moved.
             </p>
             <p>
-              To address these shortcomings, we redesigned the platform and significantly improved
-              its usability across wallet dashboards, payout flows, bulk payouts, and supporting
-              account-management screens.
+              I kept a preview between upload and processing, then a separate confirmation
+              for the payout itself. Once the batch was submitted, the question changed from
+              “Is this the right file?” to “Which payments went through?”
             </p>
+            <ImageStack items={bulkFinal} />
           </section>
 
           <section id="initial-screens">
@@ -249,7 +231,7 @@ export default function PayoutModuleCase() {
               generic and difficult to use at scale. The dashboard patterns needed clearer
               hierarchy, better navigation, and flows that supported real payout operations.
             </p>
-            <PairGrid items={initialScreens} />
+            <details><summary>See the six original screens</summary><PairGrid items={initialScreens} /></details>
           </section>
 
           <section id="customers">
@@ -272,14 +254,18 @@ export default function PayoutModuleCase() {
               wallets, wallet details, recent transactions, virtual accounts, sub-wallets, and
               transaction history.
             </p>
-            <PairGrid items={dashboardWireframes} />
+            <details><summary>Explore the dashboard wireframes</summary><PairGrid items={dashboardWireframes} /></details>
 
             <h3>Dashboard - Final screens</h3>
             <p>
               After multiple iterations and stakeholder reviews, these were the final dashboard
               screens deployed on Hatio.in.
             </p>
-            <ImageStack items={dashboardFinal} />
+            <ImageStack items={dashboardFinal.slice(0, 2)} />
+            <details>
+              <summary>Explore the remaining wallet screens</summary>
+              <ImageStack items={dashboardFinal.slice(2)} />
+            </details>
           </section>
 
           <section id="bulk-payouts">
@@ -290,38 +276,31 @@ export default function PayoutModuleCase() {
               flow. The experience made it harder for users to create and execute bulk payouts
               smoothly.
             </p>
-            <PairGrid items={bulkInitial} />
+            <details><summary>See the original payout steps</summary><PairGrid items={bulkInitial} /></details>
 
-            <h3>Bulk payouts - Final screens</h3>
+            <h3>From upload to review</h3>
             <p>
-              I iterated on this flow to make bulk payout creation feel smoother: upload the file,
-              preview the upload, process the file, confirm payout details, and review status
-              without unnecessary interruptions.
+              The final flow moves from file upload to preview, processing, confirmation and
+              payment status. Keeping the review inside the dashboard gives the operator a
+              place to return to after submitting the batch.
             </p>
-            <ImageStack items={bulkFinal} />
           </section>
 
           <section id="conclusion">
-            <h2>Conclusion</h2>
+            <h2>What happened after launch</h2>
             <p>
-              After the redesign, we onboarded three new clients in just two weeks, and they were
-              impressed with the demo and product.
-            </p>
-            <p>
-              Usage increased as people interacted with the payout and bulk payout features
-              seamlessly, without requiring extra training or tutorials. The new flow was more
-              intuitive and user-friendly.
+              The dashboard shipped on Hatio.in. We onboarded three clients in the next two weeks.
+              That tells us about adoption. To assess the change to the flow itself, I’d look at
+              how often teams correct a file before confirming and how many complete their first
+              batch without help.
             </p>
           </section>
 
           <nav className="pager">
-            <a href="#/work/credit-line">
-              <div className="label">Previous case</div>
-              ← Credit Line
-            </a>
-            <a href="#/" className="next">
-              <div className="label">All work</div>
-              Home page →
+            <a href="#work">← Selected work</a>
+            <a href="#/work/credit-line" className="next">
+              <div className="label">Next case</div>
+              Credit Line for Businesses →
             </a>
           </nav>
         </article>

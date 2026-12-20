@@ -5,7 +5,6 @@ import Footer from '../components/Footer';
 const sections = [
   { id: 'background', label: 'Background' },
   { id: 'process', label: 'Process' },
-  { id: 'final-screens', label: 'Final screens' },
   { id: 'onboarding', label: 'Onboarding' },
   { id: 'social-login', label: 'Social login?' },
   { id: 'bank-account', label: 'Bank account' },
@@ -13,8 +12,6 @@ const sections = [
   { id: 'coin-details', label: 'Coin details' },
   { id: 'conclusion', label: 'Conclusion' },
 ];
-
-const tags = ['#Work', '#Web3', '#Mobile', '#Crypto', '#Figma'];
 
 // Onboarding — web flow screens (Coinome create-account, OTP, etc.)
 const onboardingWeb = [
@@ -113,7 +110,7 @@ export default function CryptoExchangeCase() {
   }, []);
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     setActiveId(id);
   };
 
@@ -122,10 +119,16 @@ export default function CryptoExchangeCase() {
       <header className="magazine-header">
         <div className="masthead">
           <div className="title">PORTFOLIO MAGAZINE</div>
+          <a className="case-author" href="#top">Vaibhav Singh</a>
         </div>
         <div className="sub-row">
-          <a className="back" href="#/">← Go Back</a>
-          <span className="scroll-cue">Scroll to Navigate</span>
+          <a className="back" href="#work">← Selected work</a>
+          <span className="scroll-cue">Scroll to explore</span>
+        </div>
+        <div className="case-summary">
+          <p className="case-kicker">Hatio Tech · Mobile + Web · Design handoff</p>
+          <h1>Coinome Crypto Exchange</h1>
+          <p className="lede">Social login looked like a shortcut, but customers would still need to verify their email and phone. I designed the signup and bank verification flows for mobile and web.</p>
         </div>
         <img className="hero-banner" src={asset('image 3.svg')} alt="Coinome case study cover" />
       </header>
@@ -150,24 +153,8 @@ export default function CryptoExchangeCase() {
 
         <article>
           <section className="case-opening">
-            <ul className="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li className="tag" key={tag}>{tag}</li>
-              ))}
-            </ul>
-
-            <h1>Crypto currency Exchange</h1>
-            <p className="lede">
-              Coinome is India&apos;s most trusted Bitcoin and cryptocurrency exchange. It was built
-              by a team of hardcore traders and passionate blockchain believers. The world is
-              moving on to this revolution at an unprecedented pace.
-            </p>
-            <p className="lede">
-              Use Coinome to buy, sell and trade digital assets with ease, confidence and trust.
-            </p>
-
             <div className="note">
-              <div className="note-title">Note:</div>
+              <div className="note-title">Confidentiality</div>
               <div className="note-body">
                 This document and its contents are considered confidential (NDA). Please do not
                 share this file or use any of its assets without permission.
@@ -176,60 +163,25 @@ export default function CryptoExchangeCase() {
           </section>
 
           <section id="background">
-            <h2>Background</h2>
+            <h2>Designing verification across two platforms</h2>
             <p>
-              Hatio is a company that prioritizes engineering excellence. They specialize in
-              creating highly scalable, real-time software solutions for merchant solutions,
-              digital wallets, neobanking, and accounting. These solutions are designed to handle
-              large volumes of financial transactions and sensitive information, ensuring smooth
-              operation and growth for their partners.
+              I was one of six designers on Coinome. I worked on onboarding, linking a bank
+              account and managing price alerts. I mapped the flows with product managers,
+              built prototypes for testing and reviewed implementation constraints with engineers.
             </p>
-
-            <h3>Why This Project?</h3>
-            <p>
-              The team behind Hatio was a trailblazer in the Indian Web3 space. They launched and
-              operated India&apos;s first major cryptocurrency exchange. However, due to restrictions
-              imposed by the RBI and the lack of clear government regulations surrounding
-              cryptocurrency, they were forced to shut down the exchange.
-            </p>
-            <p>
-              Fast forward to 2023. With the anticipation of a government bill outlining crypto
-              regulations, Hatio&apos;s founders decided to re-enter the market. Their goal was to
-              launch a new cryptocurrency exchange that adheres to upcoming government rules and
-              regulations: secure, trusted, and made in India.
-            </p>
-
-            <h3>Team</h3>
-            <p>
-              I was one of six designers working on this project. I was responsible for conducting
-              the initial research, developing wireframes to help stakeholders visualize potential
-              solutions, iterating with the team, creating prototypes for testing, and designing
-              the final visual screens.
-            </p>
-            <ul className="copy-list">
-              <li><strong>Product Managers:</strong> to understand the scope, requirements, and the new flows we were introducing.</li>
-              <li><strong>Stakeholders:</strong> to get timely feedback on design direction.</li>
-              <li><strong>Engineers:</strong> to understand constraints early and ensure final output matched the designs.</li>
-            </ul>
           </section>
 
           <section id="process">
-            <h2>Process</h2>
-            <Shot src="image 1498.svg" alt="Design process diagram" className="raw-shot--wide" />
+            <h2>Research and prototyping</h2>
             <p>
-              We adopted a lean approach, iterating on the design throughout the process. Following
-              initial stakeholder meetings, we conducted research, including competitor analysis
-              and user interviews. This research informed the initial wireframes, which were then
-              prototyped and tested. We iterated based on testing results and collaborated closely
-              with developers before finalizing and delivering the screen designs.
+              We interviewed users and compared other exchanges before prototyping the
+              signup flow. A key question was whether a social sign-in button could
+              actually remove a step.
             </p>
-          </section>
-
-          <section id="final-screens">
-            <h2>Final screens</h2>
-            <p>
-              After multiple iterations and stakeholder reviews, these are the final screens.
-            </p>
+            <details>
+              <summary>View the design process</summary>
+              <Shot src="image 1498.svg" alt="Design process diagram" className="raw-shot--wide" />
+            </details>
           </section>
 
           <section id="onboarding">
@@ -249,17 +201,9 @@ export default function CryptoExchangeCase() {
               className="raw-shot--narrow"
             />
             <p>
-              While social login offers a clear advantage, a faster and more user-friendly
-              onboarding process with minimal steps, it wasn&apos;t well-suited for our situation
-              due to regulatory requirements. To ensure compliance, we needed to verify all
-              users&apos; phone numbers and email addresses. Additionally, any platform activity
-              required mandatory KYC verification.
-            </p>
-            <p>
-              Since social login wouldn&apos;t eliminate the need for this crucial step, it provided
-              limited extra value in our specific context. Therefore, a traditional signup flow
-              better ensured we met regulatory requirements while still prioritizing a smooth user
-              experience.
+              Coinome required a verified phone number and email address, followed by KYC
+              before anyone could trade. Social sign-in would still leave both checks in place.
+              We chose direct signup so the first step users saw was one they needed to complete.
             </p>
           </section>
 
@@ -281,8 +225,7 @@ export default function CryptoExchangeCase() {
             <h2>Settings</h2>
             <p>
               Settings and supporting account surfaces covered secondary product tasks such as
-              invoices and feedback. This section is limited to actual product UI screens, with
-              decorative end/export assets excluded.
+              invoices and feedback.
             </p>
             <ImageGrid items={settingsScreens} columns="two" />
           </section>
@@ -318,10 +261,7 @@ export default function CryptoExchangeCase() {
               <div className="label">Previous case</div>
               ← Loan Origination System
             </a>
-            <a href="#/work/credit-line" className="next">
-              <div className="label">Next case</div>
-              Credit Line →
-            </a>
+            <a href="#work" className="next">Selected work →</a>
           </nav>
         </article>
       </div>
